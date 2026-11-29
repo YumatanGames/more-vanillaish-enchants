@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "prospector" } ],
+  "description": {
+    "translate": "enchantment.more_vanillaish_enchants.prospector"
+  },
+  "supported_items": "#minecraft:pickaxes",
+  "weight": 1,
+  "max_level": 5,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 9
+  },
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 9
+  },
+  "anvil_cost": 8,
+  "slots": [
+    "mainhand"
+  ]
+}

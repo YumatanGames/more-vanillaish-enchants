@@ -1,0 +1,1 @@
+{ "replace": false, "values": [ { "id": "more_vanillaish_enchants:hunters_mark", "required": false }, { "id": "more_vanillaish_enchants:horsemans_edge", "required": false }, { "id": "more_vanillaish_enchants:double_jump", "required": false }, { "id": "more_vanillaish_enchants:vorpal", "required": false } ] }

@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "vorpal" } ],
+  "description": {
+    "translate": "enchantment.more_vanillaish_enchants.vorpal"
+  },
+  "supported_items": "#more_vanillaish_enchants:enchantable/vorpal",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ]
+}

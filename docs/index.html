@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Vanilla(ish) Enchants</title>
+<meta name="description" content="New enchantments for Minecraft 1.21.1 (NeoForge) that feel like they belong in vanilla: Prospector, Hunter's Mark, Vorpal, Horseman's Edge and Double Jump.">
+<style>
+  :root {
+    --bg: #f4f1ea; --surface: #ffffff; --text: #23211d; --muted: #6b665c; --line: #e2ddd2;
+    --accent: #7b4fd6; --accent-soft: #efe8fc; --gold: #b8860b; --code: #f1ede4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17161a; --surface: #211f25; --text: #ece9f2; --muted: #a39fae; --line: #34313b;
+            --accent: #b392ff; --accent-soft: #2b2440; --gold: #e0b44c; --code: #2a2730; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 64px 0 40px; text-align: center; }
+  .badge { display: inline-block; font-size: 13px; letter-spacing: .04em; color: var(--muted);
+           border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-bottom: 18px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 0 0 14px; }
+  h1 .ish { color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 600; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+  h2 { font-size: 26px; margin: 56px 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 4px; font-size: 20px; }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .meta .treasure { color: var(--gold); font-weight: 600; }
+  .card p { margin: 0 0 10px; }
+  .levels { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .levels li { padding: 6px 0; border-top: 1px solid var(--line); }
+  .levels b { display: inline-block; min-width: 34px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line);
+          border-radius: 14px; overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); border-top: none; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  .note { background: var(--accent-soft); border-radius: 14px; padding: 18px 22px; }
+  .table-scroll { overflow-x: auto; }
+  footer { margin: 64px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Minecraft 1.21.1 · NeoForge</div>
+    <h1>More Vanilla<span class="ish">(ish)</span> Enchants</h1>
+    <p class="lead">Five new enchantments that feel like they always belonged in the game. Useful, fun and balanced, with no new items, menus or magic systems.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://github.com/YumatanGames/more-vanillaish-enchants/releases">Download</a>
+      <a class="btn ghost" href="https://github.com/YumatanGames/more-vanillaish-enchants">Source code</a>
+    </div>
+  </header>
+
+  <h2>The enchantments</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Prospector</h3>
+      <div class="meta">Pickaxes · I–V · <span class="treasure">Treasure only</span></div>
+      <p>Mine one ore and the whole connected vein of the <em>same</em> ore comes with it. The drops gather where you mined, so nothing falls into lava. Sneak to mine just one.</p>
+      <ul class="levels">
+        <li><b>I</b> 2× durability per extra ore</li>
+        <li><b>II</b> 1× durability</li>
+        <li><b>III</b> 0.5× durability</li>
+        <li><b>IV</b> 0.25× durability</li>
+        <li><b>V</b> 0.25× durability and double experience</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hunter's Mark</h3>
+      <div class="meta">Bows &amp; crossbows · I–III</div>
+      <p>Mark your prey for the whole group: <b>anyone</b> hitting a glowing target gets +4% crit chance. Crits are vanilla crits: ×1.5 damage with the familiar sound and sparks.</p>
+      <ul class="levels">
+        <li><b>I</b> Targets glow (+4% crit for everyone hitting them)</li>
+        <li><b>II</b> 5% crit chance, 10% against glowing targets</li>
+        <li><b>III</b> 15% crit chance, 45% against glowing targets</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Vorpal</h3>
+      <div class="meta">Swords &amp; axes · I–III · works with Looting</div>
+      <p>A blade that finds the neck. Your hits can be real vanilla critical hits, and a <em>critical killing blow</em> can take the head. A normal hit never does, so time that jump attack.</p>
+      <ul class="levels">
+        <li><b>I</b> 5% crit chance · 2% head chance</li>
+        <li><b>II</b> 10% crit chance · 8% head chance</li>
+        <li><b>III</b> 25% crit chance · 20% head chance</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Horseman's Edge</h3>
+      <div class="meta">Melee weapons · I–III</div>
+      <p>Extra damage while riding. A reason to take the horse into battle.</p>
+      <ul class="levels">
+        <li><b>I</b> +1.5 damage when mounted</li>
+        <li><b>II</b> +3 damage</li>
+        <li><b>III</b> +4.5 damage</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Double Jump</h3>
+      <div class="meta">Boots · I–III · not with Feather Falling</div>
+      <p>Press jump again in mid-air. It won't save you from a long fall, but the tiny third jump can halve the damage if you time it right.</p>
+      <ul class="levels">
+        <li><b>I</b> One extra jump</li>
+        <li><b>II</b> Higher jumps and a small forward push</li>
+        <li><b>III</b> A tiny third jump that halves the fall distance</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Configurable</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Option</th><th>Default</th><th>What it does</th></tr>
+    <tr><td>One switch per enchantment</td><td>on</td><td>A disabled enchantment is removed from the game completely.</td></tr>
+    <tr><td><code>prospector.blocks</code></td><td><code>#c:ores</code>, <code>#forge:ores</code></td><td>Which blocks count as ore. Add your own block ids or tags.</td></tr>
+    <tr><td><code>prospector.max_vein_size</code></td><td>64</td><td>Most extra blocks per break.</td></tr>
+    <tr><td><code>hunters_mark.incompatible_with_mending</code></td><td>off</td><td>Make Hunter's Mark and Mending exclusive.</td></tr>
+    <tr><td><code>hunters_mark.glowing_crit_bonus</code></td><td>4%</td><td>Extra crit chance for anyone hitting a glowing target.</td></tr>
+    <tr><td><code>minecolonies.enchanter_extra_book_chance</code></td><td>0 / 5 / 10 / 15 / 20%</td><td>See below.</td></tr>
+  </table>
+  </div>
+
+  <h2>Works with MineColonies</h2>
+  <div class="note">
+    <p style="margin:0">The MineColonies Enchanter normally only makes books from a fixed list of vanilla enchantments. With this mod, each book can instead become <b>any treasure enchantment</b> (Mending, Soul Speed, Swift Sneak, modded ones…) or one of these enchantments, at a level that grows with the Enchanter's level. Curses are never chosen.</p>
+  </div>
+
+  <h2>Install</h2>
+  <p>Put the jar in the <code>mods</code> folder of a <b>NeoForge 1.21.1</b> instance (NeoForge 21.1.267 or newer). Install it on both the <b>client and the server</b>.</p>
+
+  <footer>
+    More Vanilla(ish) Enchants · licensed under <a href="https://github.com/YumatanGames/more-vanillaish-enchants/blob/main/LICENSE">LGPL-3.0</a> · free to use in modpacks
+  </footer>
+</div>
+</body>
+</html>

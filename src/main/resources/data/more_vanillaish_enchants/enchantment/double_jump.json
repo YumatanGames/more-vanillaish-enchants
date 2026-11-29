@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "double_jump" } ],
+  "description": {
+    "translate": "enchantment.more_vanillaish_enchants.double_jump"
+  },
+  "supported_items": "#minecraft:enchantable/foot_armor",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 50,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 4,
+  "exclusive_set": "minecraft:feather_falling",
+  "slots": [
+    "feet"
+  ],
+  "effects": {
+    "minecraft:attributes": [
+      {
+        "id": "more_vanillaish_enchants:enchantment.double_jump.jump_strength",
+        "attribute": "minecraft:generic.jump_strength",
+        "amount": {
+          "type": "minecraft:lookup",
+          "values": [0.0, 0.08, 0.08],
+          "fallback": 0.08
+        },
+        "operation": "add_value"
+      },
+      {
+        "id": "more_vanillaish_enchants:enchantment.double_jump.safe_fall",
+        "attribute": "minecraft:generic.safe_fall_distance",
+        "amount": {
+          "type": "minecraft:lookup",
+          "values": [0.0, 1.0, 1.0],
+          "fallback": 1.0
+        },
+        "operation": "add_value"
+      }
+    ]
+  }
+}
