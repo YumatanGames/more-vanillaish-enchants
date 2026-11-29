@@ -27,10 +27,9 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
  * Vorpal (swords and axes, I-III): a CRITICAL melee killing blow has a 2% / 8% / 20% chance to drop the victim's head
  * (a kill by a normal hit never drops one). Crits come from Vorpal itself (5/10/25%), glowing targets, or jump attacks.
  * <ul>
- *   <li>Independent of Looting: Looting still works for normal drops but never changes head chances.</li>
- *   <li>Vorpal takes over a mob's own head drop: killed with a Vorpal weapon, a wither skeleton's vanilla skull roll
- *       (2.5% + 1% per Looting level) is replaced by Vorpal's chance.</li>
- *   <li>A mob never drops more than one of its head, with or without Vorpal.</li>
+ *   <li>Vorpal's roll comes on top of the mob's normal head drop (a wither skeleton keeps its vanilla 2.5% + 1% per
+ *       Looting level), so Vorpal is never worse than vanilla and works together with Looting.</li>
+ *   <li>A mob never drops more than one of its head, whatever dropped it.</li>
  * </ul>
  * Which mob drops which head is the config list vorpal.heads ("entity_id=item_id"); a killed player drops their own head.
  */
@@ -94,19 +93,16 @@ public final class VorpalHandler {
             vorpalLevel = ModEnchantments.level(level, ModEnchantments.VORPAL, killer.getMainHandItem());
         }
 
-        if (vorpalLevel > 0) {
-            // Vorpal takes over: drop the mob's own head roll (e.g. the wither skeleton skull) and use only Vorpal's chance.
-            event.getDrops().removeIf(drop -> drop.getItem().is(headItem));
-            // Heads only come off with a critical killing blow (Vorpal's own crit chance, or a jump attack).
-            if (killedByCriticalHit(victim) && victim.getRandom().nextDouble() < chance(vorpalLevel)) {
-                ItemEntity item = new ItemEntity(level, victim.getX(), victim.getY() + 0.5, victim.getZ(), head);
-                item.setDefaultPickUpDelay();
-                event.getDrops().add(item);
-            }
-            return;
+        // Vorpal's own roll, on top of the mob's normal head drop (e.g. the wither skeleton skull, with its Looting bonus).
+        // Heads only come off with a critical killing blow (Vorpal's own crit chance, glowing targets or a jump attack).
+        boolean critKill = killedByCriticalHit(victim);
+        if (vorpalLevel > 0 && critKill && victim.getRandom().nextDouble() < chance(vorpalLevel)) {
+            ItemEntity item = new ItemEntity(level, victim.getX(), victim.getY() + 0.5, victim.getZ(), head);
+            item.setDefaultPickUpDelay();
+            event.getDrops().add(item);
         }
 
-        // Without Vorpal: never more than one head.
+        // Whatever dropped it: never more than one head.
         boolean kept = false;
         for (Iterator<ItemEntity> it = event.getDrops().iterator(); it.hasNext(); ) {
             ItemEntity drop = it.next();

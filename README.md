@@ -42,9 +42,10 @@ A blade that finds the neck.
 
 - Its crits are real vanilla critical hits, the same as a jump attack. The glowing bonus stacks on top.
 - **Heads only come off with a critical killing blow.** A normal hit that kills never drops one. Vorpal's own crits, glowing targets and jump attacks all count, so timing a jump attack for the final blow pays off.
-- **Separate from Looting.** You can have both, but Looting never changes head chances.
-- **It takes over a mob's own head drop.** Killed with a Vorpal weapon, a wither skeleton's vanilla skull chance is replaced by Vorpal's.
-- **A mob never drops more than one head.**
+- **On top of the normal head drop.** A wither skeleton keeps its vanilla skull chance (2.5%, +1% per Looting level), and Vorpal adds its own roll. Vorpal is never worse than vanilla, and it works together with Looting.
+- **A mob never drops more than one head**, whatever dropped it.
+
+Wither skulls with Looting III + Vorpal III: about 10% per kill with normal swings, or about 24% if every killing blow is a jump attack. That's roughly 12–30 kills for the 3 skulls of a Wither instead of about 55.
 - Heads: zombie, skeleton, wither skeleton, creeper, piglin and ender dragon by default (configurable, so modded mobs with head items can be added). A killed player drops their own head.
 
 ### Horseman's Edge (I–III)

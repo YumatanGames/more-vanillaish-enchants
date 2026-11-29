@@ -4,7 +4,7 @@
   "enchantment.more_vanillaish_enchants.hunters_mark": "Hunter's Mark",
   "enchantment.more_vanillaish_enchants.hunters_mark.desc": "Targets hit glow for a few seconds, and anyone hitting a glowing target has a small extra chance of a critical hit. Level II adds a 5% critical chance of its own (10% against glowing targets); level III adds 15% (45% against glowing targets).",
   "enchantment.more_vanillaish_enchants.vorpal": "Vorpal",
-  "enchantment.more_vanillaish_enchants.vorpal.desc": "Melee hits have a chance to be critical (5% at level I, 10% at II, 25% at III). A critical killing blow can take the victim's head (2%, 8%, 20%); a normal hit never does. Looting never changes head chances, a wither skeleton's own skull chance is replaced by Vorpal's, and a mob never drops more than one head.",
+  "enchantment.more_vanillaish_enchants.vorpal.desc": "Melee hits have a chance to be critical (5% at level I, 10% at II, 25% at III). A critical killing blow can take the victim's head (2%, 8%, 20%), on top of the mob's normal head drop. A mob never drops more than one head.",
   "enchantment.more_vanillaish_enchants.horsemans_edge": "Horseman's Edge",
   "enchantment.more_vanillaish_enchants.horsemans_edge.desc": "Deals extra damage while you are riding.",
   "enchantment.more_vanillaish_enchants.double_jump": "Double Jump",
