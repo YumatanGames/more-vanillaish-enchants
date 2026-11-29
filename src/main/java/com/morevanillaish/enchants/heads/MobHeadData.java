@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.Unit;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -45,7 +47,15 @@ public final class MobHeadData {
     public static ItemStack create(CompoundTag data) {
         ItemStack stack = new ItemStack(MobHeads.MOB_HEAD_ITEM.get());
         stack.set(MobHeads.MOB.get(), CustomData.of(data));
+        if (fireImmune(data)) {
+            stack.set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE); // like netherite: floats on lava, never burns
+        }
         return stack;
+    }
+
+    /** Heads of fire-immune mobs (blaze, magma cube, strider, ghast, wither skeleton, modded fire mobs...) are lava-proof. */
+    public static boolean fireImmune(CompoundTag data) {
+        return type(data).map(EntityType::fireImmune).orElse(false);
     }
 
     /** A head of this exact mob, keeping how it looks (variant, colour, age...). */

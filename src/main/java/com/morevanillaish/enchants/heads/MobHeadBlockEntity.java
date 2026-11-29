@@ -3,6 +3,8 @@ package com.morevanillaish.enchants.heads;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.Unit;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -59,6 +61,9 @@ public class MobHeadBlockEntity extends BlockEntity {
         super.collectImplicitComponents(builder);
         if (!mob.isEmpty()) {
             builder.set(MobHeads.MOB.get(), CustomData.of(mob));
+            if (MobHeadData.fireImmune(mob)) {
+                builder.set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE); // broken heads of fire mobs stay lava-proof
+            }
         }
     }
 

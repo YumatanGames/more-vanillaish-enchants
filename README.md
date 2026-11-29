@@ -66,7 +66,7 @@ Wither skulls with Looting III + Vorpal III: about 10% per kill with normal swin
 ## Mob heads for every mob
 Vanilla only has heads for six mobs. This mod adds a **Mob Head** for every other mob, vanilla or modded, without shipping a single texture. Each head is drawn live from the mob's own model and texture, so it always matches the mob and follows resource packs.
 - **Variants carry over:** a red sheep drops a red-wool head, and a desert librarian keeps their clothes and headband. Glowing eyes, drowned and stray overlays and similar layers are kept too.
-- **Use them like vanilla skulls:** place them on the floor in 16 directions or hang them on walls, wear them, or show them on armor stands. They're waterloggable: place them underwater, or fill and empty them with a bucket. The name follows the mob ("Cow Head", "Wolf Head"…).
+- **Use them like vanilla skulls:** place them on the floor in 16 directions or hang them on walls, wear them, or show them on armor stands. They're waterloggable: place them underwater, or fill and empty them with a bucket. Lava flows around placed heads, like vanilla heads. Dropped heads burn in lava, except heads of fire-immune mobs (blaze, magma cube, strider, ghast, wither skeleton, modded fire mobs…), which are lava-proof like netherite. The name follows the mob ("Cow Head", "Wolf Head"…).
 - **On a note block they play the mob's own sound,** just like vanilla heads, modded mobs included (ambient sound, or hurt/death sound for normally silent mobs).
 - **How to get them:** with **Vorpal**. Creative players also get a *Mob Heads* tab with every mob that has a spawn egg.
 - **Mobs without a separate head** (fish, slimes, squid, ghasts…) or with a custom renderer get a small trophy of the whole mob instead.

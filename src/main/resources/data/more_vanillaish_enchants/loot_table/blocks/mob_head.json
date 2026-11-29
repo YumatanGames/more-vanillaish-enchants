@@ -10,7 +10,7 @@
           "type": "minecraft:item",
           "name": "more_vanillaish_enchants:mob_head",
           "functions": [
-            { "function": "minecraft:copy_components", "source": "block_entity", "include": [ "more_vanillaish_enchants:mob" ] }
+            { "function": "minecraft:copy_components", "source": "block_entity", "include": [ "more_vanillaish_enchants:mob", "minecraft:fire_resistant" ] }
           ]
         }
       ]
