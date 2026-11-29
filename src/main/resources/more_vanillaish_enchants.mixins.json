@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.morevanillaish.enchants.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractSkullBlockMixin",
+    "SkullBlockMixin",
+    "WallSkullBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

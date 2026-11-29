@@ -2,6 +2,12 @@ package com.morevanillaish.enchants.heads;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -21,15 +27,33 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A mob head standing on the floor, rotated in 16 steps like a skull. The look comes from the block entity. */
-public class MobHeadBlock extends BaseEntityBlock {
+/**
+ * A mob head standing on the floor, rotated in 16 steps like a skull. The look comes from the block entity.
+ * Waterloggable: placed in water it stays underwater, and a bucket can fill or empty it.
+ */
+public class MobHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
     public static final MapCodec<MobHeadBlock> CODEC = simpleCodec(MobHeadBlock::new);
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 8.0, 12.0);
 
     public MobHeadBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(ROTATION, 0));
+        registerDefaultState(stateDefinition.any().setValue(ROTATION, 0).setValue(WATERLOGGED, false));
+    }
+
+    @Override
+    protected FluidState getFluidState(BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
+                                     BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     @Override
@@ -49,7 +73,10 @@ public class MobHeadBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(ROTATION, RotationSegment.convertToSegment(context.getRotation() + 180.0F));
+        boolean water = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        return defaultBlockState()
+                .setValue(ROTATION, RotationSegment.convertToSegment(context.getRotation() + 180.0F))
+                .setValue(WATERLOGGED, water);
     }
 
     @Override
@@ -64,7 +91,7 @@ public class MobHeadBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ROTATION);
+        builder.add(ROTATION, WATERLOGGED);
     }
 
     @Override
