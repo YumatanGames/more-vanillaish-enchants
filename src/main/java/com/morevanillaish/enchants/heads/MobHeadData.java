@@ -2,6 +2,7 @@ package com.morevanillaish.enchants.heads;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -25,9 +26,12 @@ public final class MobHeadData {
             "RestocksToday", "Passengers", "NeoForgeData", "neoforge:attachments", "Tags", "FallFlying", "SleepingX",
             "SleepingY", "SleepingZ", "InLove", "LoveCause", "ForcedAge", "AngerTime", "AngryAt", "Owner",
             "Sitting", "Trusting", "HomePosX", "HomePosY", "HomePosZ", "TravelPosX", "TravelPosY", "TravelPosZ",
-            "Bred", "EatingHaystack", "Tame", "Temper", "SaddleItem", "DecorItem", "ChestedHorse", "Paper",
+            "Bred", "EatingHaystack", "Temper", "SaddleItem", "DecorItem", "ChestedHorse", "Paper",
             "CustomName", "CustomNameVisible", "Silent", "NoGravity", "Glowing", "TicksFrozen", "HasVisualFire",
-            "data", "DespawnDelay", "WanderTarget", "spawn_data", "listener", "anger");
+            "data", "DespawnDelay", "WanderTarget", "spawn_data", "listener", "anger", "Saddle", "attributes");
+
+    /** Stands in for a tamed mob's owner, so collars show without storing anyone's player id. */
+    private static final UUID TAMED_PLACEHOLDER = new UUID(0L, 1L);
 
     private MobHeadData() {
     }
@@ -48,7 +52,11 @@ public final class MobHeadData {
     public static ItemStack fromEntity(LivingEntity entity) {
         CompoundTag data = new CompoundTag();
         entity.saveWithoutId(data);
+        boolean tamed = data.hasUUID("Owner");
         NOT_LOOKS.forEach(data::remove);
+        if (tamed) {
+            data.putUUID("Owner", TAMED_PLACEHOLDER); // tamed wolves and cats wear their collar; no real player id stored
+        }
         data.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
         return create(data);
     }

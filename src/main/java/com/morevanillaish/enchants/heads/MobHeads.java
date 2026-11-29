@@ -14,6 +14,7 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -46,6 +47,7 @@ public final class MobHeads {
             () -> new MobHeadBlock(BlockBehaviour.Properties.of()
                     .strength(1.0F)
                     .sound(SoundType.WOOL)
+                    .instrument(NoteBlockInstrument.CUSTOM_HEAD) // note block below plays the mob's sound (MobHeadSounds)
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)));
 
