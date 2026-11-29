@@ -46,6 +46,10 @@
   code { background: var(--code); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
   .note { background: var(--accent-soft); border-radius: 14px; padding: 18px 22px; }
   .table-scroll { overflow-x: auto; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 18px 0; }
+  .shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .shots img { display: block; width: 100%; height: auto; }
+  .shots figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
   footer { margin: 64px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
 </style>
 </head>
@@ -54,7 +58,7 @@
   <header>
     <div class="badge">Minecraft 1.21.1 · NeoForge</div>
     <h1>More Vanilla<span class="ish">(ish)</span> Enchants</h1>
-    <p class="lead">Five new enchantments that feel like they always belonged in the game. Useful, fun and balanced, with no new items, menus or magic systems.</p>
+    <p class="lead">Five new enchantments that feel like they always belonged in the game, plus a head for every mob. Useful, fun and balanced, with no menus or magic systems.</p>
     <div class="buttons">
       <a class="btn primary" href="https://github.com/YumatanGames/more-vanillaish-enchants/releases">Download</a>
       <a class="btn ghost" href="https://github.com/YumatanGames/more-vanillaish-enchants">Source code</a>
@@ -117,6 +121,33 @@
     </div>
   </div>
 
+  <h2>A head for every mob</h2>
+  <p>Vanilla only has heads for six mobs. Here every mob can lose its head to a <b>Vorpal</b> blade, modded mobs included. Each head is drawn live from the mob's own model and texture, so it always matches the mob and follows your resource packs. The mod itself ships no head textures at all.</p>
+  <div class="shots">
+    <figure>
+      <img src="heads-variants.jpg" alt="Mob heads on the ground: sheep in four wool colours, villagers with their professions, a snow fox, an axolotl, a spider and more, with mob heads on note blocks behind" loading="lazy">
+      <figcaption>Variants carry over: wool colours, villager professions and biomes, glowing eyes.</figcaption>
+    </figure>
+    <figure>
+      <img src="heads-all.jpg" alt="A field of about 150 different mob heads, vanilla and modded" loading="lazy">
+      <figcaption>Every mob with a spawn egg in a large modpack: about 150 heads.</figcaption>
+    </figure>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Like vanilla skulls</h3>
+      <p>Place them in 16 directions, wear them, or show them off on armor stands. Each head is named after its mob: "Cow Head", "Wolf Head"…</p>
+    </div>
+    <div class="card">
+      <h3>Note block sounds</h3>
+      <p>Put a head on a note block and it plays that mob's own sound, just like vanilla heads, for modded mobs too.</p>
+    </div>
+    <div class="card">
+      <h3>Every mob, even odd ones</h3>
+      <p>Mobs without a separate head (fish, slimes, squid, ghasts…) become a small trophy of the whole mob instead.</p>
+    </div>
+  </div>
+
   <h2>Configurable</h2>
   <div class="table-scroll">
   <table>
@@ -126,6 +157,7 @@
     <tr><td><code>prospector.max_vein_size</code></td><td>64</td><td>Most extra blocks per break.</td></tr>
     <tr><td><code>hunters_mark.incompatible_with_mending</code></td><td>off</td><td>Make Hunter's Mark and Mending exclusive.</td></tr>
     <tr><td><code>hunters_mark.glowing_crit_bonus</code></td><td>4%</td><td>Extra crit chance for anyone hitting a glowing target.</td></tr>
+    <tr><td><code>vorpal.mob_heads_for_all_mobs</code></td><td>on</td><td>Mobs without a vanilla head drop this mod's mob head.</td></tr>
     <tr><td><code>minecolonies.enchanter_extra_book_chance</code></td><td>0 / 5 / 10 / 15 / 20%</td><td>See below.</td></tr>
   </table>
   </div>
