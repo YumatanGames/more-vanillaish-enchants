@@ -56,8 +56,8 @@ public final class MobHeadRender {
     private static final float TROPHY_SIZE = 0.5F;
     /** Layers that would draw items, armour or body-only decorations rather than the look of the head. */
     private static final List<String> SKIPPED_LAYERS = List.of("Item", "Armor", "Elytra", "Arrow", "Stinger",
-            "StuckInBody", "Parrot", "Cape", "Deadmau5", "SpinAttack", "CustomHead", "Mushroom", "Saddle", "Decor",
-            "Carried", "Holds", "Held", "Leash", "Passenger");
+            "StuckInBody", "Parrot", "Cape", "Deadmau5", "SpinAttack", "CustomHead", "Mushroom", "Flower", "Saddle",
+            "Decor", "Carried", "Holds", "Held", "Leash", "Passenger");
 
     /** Head parts of a model, where the first one sits in the whole model, all its parts, and the head's parts. */
     private record HeadModel(List<ModelPart> parts, float pivotX, float pivotY, float pivotZ,
@@ -65,10 +65,16 @@ public final class MobHeadRender {
         static final HeadModel NONE = new HeadModel(List.of(), 0, 0, 0, Set.of(), List.of());
     }
 
-    private static final Map<String, Entity> ENTITIES = new LinkedHashMap<>(64, 0.75F, true) {
+    /**
+     * One stand-in mob per different head. Must be bigger than the number of different heads on screen: when stand-ins
+     * get thrown away and recreated every frame, mobs that pick a random coat when created (many horses...) change
+     * their look constantly, and it costs performance.
+     */
+    private static final int MAX_STAND_INS = 2048;
+    private static final Map<String, Entity> ENTITIES = new LinkedHashMap<>(256, 0.75F, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, Entity> eldest) {
-            return size() > 128;
+            return size() > MAX_STAND_INS;
         }
     };
     private static final Map<EntityModel<?>, HeadModel> HEAD_MODELS = new WeakHashMap<>();
@@ -182,19 +188,35 @@ public final class MobHeadRender {
         pose.scale(scale, scale, scale);
         pose.scale(-1.0F, -1.0F, 1.0F); // model space: y points down, like every entity model
         pose.translate(-(bounds[0] + bounds[3]) / 32.0F, -bounds[4] / 16.0F, -(bounds[2] + bounds[5]) / 32.0F);
-        for (ModelPart part : head.parts()) {
-            float x = part.x;
-            float y = part.y;
-            float z = part.z;
-            part.x = x - baseX;
-            part.y = y - baseY;
-            part.z = z - baseZ;
-            part.render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
-            part.x = x;
-            part.y = y;
-            part.z = z;
+        if (model instanceof AgeableListModel<?> || model instanceof HierarchicalModel<?>) {
+            // Draw the head exactly like the game draws the whole mob (everything but the head hidden), so the overlay
+            // layers below land on the very same surfaces - otherwise they flicker against each other from a distance.
+            Map<ModelPart, Boolean> hidden = new IdentityHashMap<>();
+            hideAllButHead(head, hidden);
+            try {
+                pose.pushPose();
+                pose.translate(-head.pivotX() / 16.0F, -head.pivotY() / 16.0F, -head.pivotZ() / 16.0F);
+                model.renderToBuffer(pose, consumer, light, OverlayTexture.NO_OVERLAY, -1);
+                pose.popPose();
+            } finally {
+                restore(hidden);
+            }
+            renderLayers(renderer, model, head, entity, pose, buffers, light);
+        } else {
+            // Unusual model types: draw the head parts directly (no overlay layers, they could not be lined up).
+            for (ModelPart part : head.parts()) {
+                float x = part.x;
+                float y = part.y;
+                float z = part.z;
+                part.x = x - baseX;
+                part.y = y - baseY;
+                part.z = z - baseZ;
+                part.render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
+                part.x = x;
+                part.y = y;
+                part.z = z;
+            }
         }
-        renderLayers(renderer, model, head, entity, pose, buffers, light);
         pose.popPose();
         return true;
     }
