@@ -69,6 +69,10 @@ public final class DoubleJump {
                 player.fallDistance *= 0.5F;
             }
             player.causeFoodExhaustion(jump == 3 ? 0.05F : 0.1F);
+            int wear = Config.DOUBLE_JUMP_DURABILITY.get();
+            if (wear > 0 && !player.getAbilities().instabuild) {
+                player.getItemBySlot(EquipmentSlot.FEET).hurtAndBreak(wear, player, EquipmentSlot.FEET); // Unbreaking applies
+            }
             player.serverLevel().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(),
                     jump == 3 ? 3 : 6, 0.25, 0.0, 0.25, 0.02);
             player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),

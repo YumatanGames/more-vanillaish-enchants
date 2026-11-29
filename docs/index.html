@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>More Vanilla(ish) Enchants</title>
-<meta name="description" content="New enchantments for Minecraft 1.21.1 (NeoForge) that feel like they belong in vanilla: Prospector, Hunter's Mark, Vorpal, Horseman's Edge and Double Jump.">
+<meta name="description" content="New enchantments for Minecraft 1.21.1 (NeoForge) that feel like they belong in vanilla: Prospector, Mark of the Hunter, Vorpal, Horseman's Edge and Double Jump.">
 <style>
   :root {
     --bg: #f4f1ea; --surface: #ffffff; --text: #23211d; --muted: #6b665c; --line: #e2ddd2;
@@ -80,7 +80,7 @@
       </ul>
     </div>
     <div class="card">
-      <h3>Hunter's Mark</h3>
+      <h3>Mark of the Hunter</h3>
       <div class="meta">Bows &amp; crossbows · I–III</div>
       <p>Mark your prey for the whole group: <b>anyone</b> hitting a glowing target gets +4% crit chance. Crits are vanilla crits: ×1.5 damage with the familiar sound and sparks.</p>
       <ul class="levels">
@@ -136,7 +136,7 @@
   <div class="grid">
     <div class="card">
       <h3>Like vanilla skulls</h3>
-      <p>Place them in 16 directions, wear them, or show them off on armor stands. Each head is named after its mob: "Cow Head", "Wolf Head"…</p>
+      <p>Place them on the floor in 16 directions or hang them on walls, wear them, or show them off on armor stands. Each head is named after its mob: "Cow Head", "Wolf Head"…</p>
     </div>
     <div class="card">
       <h3>Note block sounds</h3>
@@ -155,8 +155,9 @@
     <tr><td>One switch per enchantment</td><td>on</td><td>A disabled enchantment is removed from the game completely.</td></tr>
     <tr><td><code>prospector.blocks</code></td><td><code>#c:ores</code>, <code>#forge:ores</code></td><td>Which blocks count as ore. Add your own block ids or tags.</td></tr>
     <tr><td><code>prospector.max_vein_size</code></td><td>64</td><td>Most extra blocks per break.</td></tr>
-    <tr><td><code>hunters_mark.incompatible_with_mending</code></td><td>off</td><td>Make Hunter's Mark and Mending exclusive.</td></tr>
+    <tr><td><code>hunters_mark.incompatible_with_mending</code></td><td>off</td><td>Make Mark of the Hunter and Mending exclusive.</td></tr>
     <tr><td><code>hunters_mark.glowing_crit_bonus</code></td><td>4%</td><td>Extra crit chance for anyone hitting a glowing target.</td></tr>
+    <tr><td><code>double_jump.durability_cost</code> / <code>cooldown_ticks</code></td><td>1 / 0</td><td>Boot wear per extra jump, and an optional cooldown after landing.</td></tr>
     <tr><td><code>vorpal.mob_heads_for_all_mobs</code></td><td>on</td><td>Mobs without a vanilla head drop this mod's mob head.</td></tr>
     <tr><td><code>minecolonies.enchanter_extra_book_chance</code></td><td>0 / 5 / 10 / 15 / 20%</td><td>See below.</td></tr>
   </table>

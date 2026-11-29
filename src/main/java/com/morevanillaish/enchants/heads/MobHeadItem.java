@@ -1,16 +1,17 @@
 package com.morevanillaish.enchants.heads;
 
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.level.block.Block;
 
-/** The mob head item: "Cow Head", "Wolf Head"... Placeable like a skull and wearable on the head. */
-public class MobHeadItem extends BlockItem implements Equipable {
-    public MobHeadItem(Block block, Properties properties) {
-        super(block, properties);
+/** The mob head item: "Cow Head", "Wolf Head"... Placeable on the floor or a wall like a skull, and wearable. */
+public class MobHeadItem extends StandingAndWallBlockItem implements Equipable {
+    public MobHeadItem(Block floorBlock, Block wallBlock, Properties properties) {
+        super(floorBlock, wallBlock, properties, Direction.DOWN);
     }
 
     @Override

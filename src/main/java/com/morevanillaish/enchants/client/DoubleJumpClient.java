@@ -1,5 +1,6 @@
 package com.morevanillaish.enchants.client;
 
+import com.morevanillaish.enchants.Config;
 import com.morevanillaish.enchants.DoubleJump;
 import com.morevanillaish.enchants.ModEnchantments;
 import com.morevanillaish.enchants.MoreVanillaishEnchants;
@@ -23,6 +24,8 @@ public final class DoubleJumpClient {
     private static boolean jumpWasDown;
     private static boolean onGroundAtTickStart;
     private static int jumpsDone = 1;
+    private static long landedAt = Long.MIN_VALUE / 2;
+    private static boolean usedAirJump;
 
     private DoubleJumpClient() {
     }
@@ -46,7 +49,12 @@ public final class DoubleJumpClient {
         boolean pressedNow = jumpDown && !jumpWasDown;
         jumpWasDown = jumpDown;
 
+        long now = player.level().getGameTime();
         if (player.onGround() || player.isInWater() || player.isInLava() || player.onClimbable()) {
+            if (usedAirJump) {
+                landedAt = now; // the cooldown (config) starts when you land after double jumping
+                usedAirJump = false;
+            }
             jumpsDone = 1;
             return;
         }
@@ -59,6 +67,10 @@ public final class DoubleJumpClient {
         if (jumpsDone >= DoubleJump.allowedJumps(enchantLevel) || ModEnchantments.wearsTooHeavyArmor(player)) {
             return;
         }
+        if (now - landedAt < Config.DOUBLE_JUMP_COOLDOWN.get()) {
+            return; // still cooling down since the last landing after a double jump
+        }
+        usedAirJump = true;
         jumpsDone++;
 
         Vec3 motion = player.getDeltaMovement();

@@ -6,6 +6,9 @@ import com.morevanillaish.enchants.heads.MobHeadBlock;
 import com.morevanillaish.enchants.heads.MobHeadBlockEntity;
 import com.morevanillaish.enchants.heads.MobHeadData;
 import com.morevanillaish.enchants.heads.MobHeads;
+import com.morevanillaish.enchants.heads.MobWallHeadBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -50,8 +53,14 @@ public final class MobHeadClient {
     private static final class BlockRenderer implements BlockEntityRenderer<MobHeadBlockEntity> {
         @Override
         public void render(MobHeadBlockEntity head, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            float yRot = RotationSegment.convertToDegrees(head.getBlockState().getValue(MobHeadBlock.ROTATION));
-            MobHeadRender.render(head.mob(), yRot, pose, buffers, light);
+            BlockState state = head.getBlockState();
+            if (state.getBlock() instanceof MobWallHeadBlock) {
+                Direction facing = state.getValue(MobWallHeadBlock.FACING);
+                MobHeadRender.render(head.mob(), facing.toYRot(), facing, false, pose, buffers, light);
+            } else {
+                float yRot = RotationSegment.convertToDegrees(state.getValue(MobHeadBlock.ROTATION));
+                MobHeadRender.render(head.mob(), yRot, null, false, pose, buffers, light);
+            }
         }
     }
 
@@ -63,7 +72,8 @@ public final class MobHeadClient {
 
         @Override
         public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-            MobHeadRender.render(MobHeadData.data(stack), 180.0F, pose, buffers, light);
+            boolean small = context == ItemDisplayContext.GUI || context == ItemDisplayContext.GROUND || context == ItemDisplayContext.FIXED;
+            MobHeadRender.render(MobHeadData.data(stack), 180.0F, null, small, pose, buffers, light);
         }
     }
 }

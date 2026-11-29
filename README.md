@@ -5,7 +5,7 @@ New enchantments for **Minecraft 1.21.1 (NeoForge)** that feel like they could h
 | Enchantment | Levels | Goes on | Where to find it |
 |---|---|---|---|
 | **Prospector** | I–V | Pickaxes | Treasure only (loot chests, MineColonies Enchanter), very rare |
-| **Hunter's Mark** | I–III | Bows, crossbows | Enchanting table, books, villagers |
+| **Mark of the Hunter** | I–III | Bows, crossbows | Enchanting table, books, villagers |
 | **Vorpal** | I–III | Swords, axes | Enchanting table, books, villagers (rare) |
 | **Horseman's Edge** | I–III | Melee weapons | Enchanting table, books, villagers |
 | **Double Jump** | I–III | Boots | Enchanting table, books, villagers (rare) |
@@ -20,7 +20,7 @@ Mining an ore also mines every connected ore **of the same kind**. Coal pulls in
 - It stops before your pickaxe would break, and Unbreaking still applies.
 - At most 64 extra ores per break (configurable), and it respects claim/protection mods.
 
-### Hunter's Mark (I–III)
+### Mark of the Hunter (I–III)
 | Level | Effect |
 |---|---|
 | I | Targets you hit glow for a few seconds |
@@ -59,13 +59,14 @@ Wither skulls with Looting III + Vorpal III: about 10% per kill with normal swin
 | III | Adds a tiny third jump that halves the fall distance so far, if timed well |
 
 - The second jump doesn't cancel fall damage.
+- Each extra jump costs the boots 1 durability (Unbreaking helps). An optional cooldown can start when you land.
 - It can't be combined with Feather Falling.
 - Modpacks can block it for very heavy armor with the item tag `more_vanillaish_enchants:prevents_double_jump`.
 
 ## Mob heads for every mob
 Vanilla only has heads for six mobs. This mod adds a **Mob Head** for every other mob, vanilla or modded, without shipping a single texture. Each head is drawn live from the mob's own model and texture, so it always matches the mob and follows resource packs.
 - **Variants carry over:** a red sheep drops a red-wool head, and a desert librarian keeps their clothes and headband. Glowing eyes, drowned and stray overlays and similar layers are kept too.
-- **Use them like vanilla skulls:** place them in 16 directions, wear them, or show them on armor stands. The name follows the mob ("Cow Head", "Wolf Head"…).
+- **Use them like vanilla skulls:** place them on the floor in 16 directions or hang them on walls, wear them, or show them on armor stands. Water flows around them. The name follows the mob ("Cow Head", "Wolf Head"…).
 - **On a note block they play the mob's own sound,** just like vanilla heads, modded mobs included (ambient sound, or hurt/death sound for normally silent mobs).
 - **How to get them:** with **Vorpal**. Creative players also get a *Mob Heads* tab with every mob that has a spawn egg.
 - **Mobs without a separate head** (fish, slimes, squid, ghasts…) or with a custom renderer get a small trophy of the whole mob instead.
@@ -76,11 +77,13 @@ Vanilla only has heads for six mobs. This mod adds a **Mob Head** for every othe
 | Option | Default | What it does |
 |---|---|---|
 | `[enchantments] prospector / hunters_mark / vorpal / horsemans_edge / double_jump` | `true` | Turn single enchantments off. A disabled enchantment is removed from the game completely (restart needed). |
+| `[double_jump] durability_cost` | `1` | Durability each extra jump costs the boots (0 = none). |
+| `[double_jump] cooldown_ticks` | `0` | Cooldown that starts when you land after double jumping (20 = 1 second). |
 | `[vorpal] heads` | vanilla heads | Which head each mob drops, as `entity_id=item_id`. |
 | `[vorpal] mob_heads_for_all_mobs` | `true` | Every other mob drops this mod's Mob Head. |
 | `[prospector] blocks` | `["#c:ores", "#forge:ores"]` | Blocks Prospector treats as ore: block ids or `#tags`. |
 | `[prospector] max_vein_size` | `64` | Most extra blocks per break. |
-| `[hunters_mark] incompatible_with_mending` | `false` | Hunter's Mark and Mending can't be combined (restart needed). |
+| `[hunters_mark] incompatible_with_mending` | `false` | Mark of the Hunter and Mending can't be combined (restart needed). |
 | `[hunters_mark] glowing_crit_bonus` | `0.04` | Extra crit chance for anyone hitting a glowing target. |
 | `[minecolonies] enchanter_extra_book_chance` | `[0.0, 0.05, 0.1, 0.15, 0.2]` | See below. |
 

@@ -43,30 +43,50 @@ public final class MobHeads {
                     .persistent(CustomData.CODEC)
                     .networkSynchronized(CustomData.STREAM_CODEC));
 
+    private static BlockBehaviour.Properties headProperties() {
+        return BlockBehaviour.Properties.of()
+                .strength(1.0F)
+                .sound(SoundType.WOOL)
+                .instrument(NoteBlockInstrument.CUSTOM_HEAD) // note block below plays the mob's sound (MobHeadSounds)
+                .noOcclusion()
+                .forceSolidOn() // like vanilla heads: flowing water goes around them instead of washing them away
+                .pushReaction(PushReaction.DESTROY);
+    }
+
     public static final DeferredBlock<MobHeadBlock> MOB_HEAD_BLOCK = BLOCKS.register("mob_head",
-            () -> new MobHeadBlock(BlockBehaviour.Properties.of()
-                    .strength(1.0F)
-                    .sound(SoundType.WOOL)
-                    .instrument(NoteBlockInstrument.CUSTOM_HEAD) // note block below plays the mob's sound (MobHeadSounds)
-                    .noOcclusion()
-                    .pushReaction(PushReaction.DESTROY)));
+            () -> new MobHeadBlock(headProperties()));
+
+    public static final DeferredBlock<MobWallHeadBlock> MOB_WALL_HEAD_BLOCK = BLOCKS.register("mob_wall_head",
+            () -> new MobWallHeadBlock(headProperties().lootFrom(MOB_HEAD_BLOCK)));
 
     public static final DeferredItem<MobHeadItem> MOB_HEAD_ITEM = ITEMS.register("mob_head",
-            () -> new MobHeadItem(MOB_HEAD_BLOCK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+            () -> new MobHeadItem(MOB_HEAD_BLOCK.get(), MOB_WALL_HEAD_BLOCK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MobHeadBlockEntity>> MOB_HEAD_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("mob_head",
-                    () -> BlockEntityType.Builder.of(MobHeadBlockEntity::new, MOB_HEAD_BLOCK.get()).build(null));
+                    () -> BlockEntityType.Builder.of(MobHeadBlockEntity::new, MOB_HEAD_BLOCK.get(), MOB_WALL_HEAD_BLOCK.get()).build(null));
 
-    /** Creative tab with a head for every mob that has a spawn egg (modded mobs included). */
+    /**
+     * Creative tab with a head for every mob that has a spawn egg (modded mobs included), except mobs that already
+     * have a head item of their own (the vanilla skulls and dragon head, or whatever the Vorpal config lists).
+     */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("mob_heads",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.more_vanillaish_enchants.mob_heads"))
                     .icon(() -> MobHeadData.create(EntityType.COW))
                     .displayItems((parameters, output) -> {
+                        java.util.Set<String> ownHeads = new java.util.HashSet<>();
+                        for (String entry : com.morevanillaish.enchants.Config.VORPAL_HEADS.get()) {
+                            int eq = entry.indexOf('=');
+                            if (eq > 0) {
+                                ownHeads.add(entry.substring(0, eq).trim());
+                            }
+                        }
                         for (SpawnEggItem egg : SpawnEggItem.eggs()) {
                             EntityType<?> type = egg.getType(new ItemStack(egg));
-                            output.accept(MobHeadData.create(type));
+                            if (!ownHeads.contains(EntityType.getKey(type).toString())) {
+                                output.accept(MobHeadData.create(type));
+                            }
                         }
                     })
                     .build());

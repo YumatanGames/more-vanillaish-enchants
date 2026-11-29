@@ -34,6 +34,8 @@ public final class Config {
 
     public static final ModConfigSpec.BooleanValue HUNTERS_MARK_EXCLUDES_MENDING;
     public static final ModConfigSpec.DoubleValue GLOWING_CRIT_BONUS;
+    public static final ModConfigSpec.IntValue DOUBLE_JUMP_DURABILITY;
+    public static final ModConfigSpec.IntValue DOUBLE_JUMP_COOLDOWN;
 
     public static final ModConfigSpec.ConfigValue<List<? extends Double>> ENCHANTER_EXTRA_BOOK_CHANCE;
 
@@ -66,7 +68,8 @@ public final class Config {
 
         BUILDER.push("prospector");
         PROSPECTOR_BLOCKS = BUILDER.comment("Blocks Prospector mines as one vein. Block ids (\"minecraft:iron_ore\") or block tags (\"#c:ores\").",
-                        "The defaults cover vanilla and almost every modded ore.")
+                        "The defaults cover vanilla and almost every modded ore. Only connected blocks of the SAME kind are mined.",
+                        "Examples to add: \"minecraft:gilded_blackstone\", \"minecraft:glowstone\", \"minecraft:amethyst_cluster\".")
                 .defineListAllowEmpty("blocks", List.of("#c:ores", "#forge:ores"), () -> "#c:ores",
                         o -> o instanceof String s && !s.isBlank());
         PROSPECTOR_MAX_VEIN = BUILDER.comment("Most extra blocks mined by one break (protects the server from giant veins).")
@@ -74,11 +77,20 @@ public final class Config {
         BUILDER.pop();
 
         BUILDER.push("hunters_mark");
-        HUNTERS_MARK_EXCLUDES_MENDING = BUILDER.comment("If true, Hunter's Mark and Mending can't be on the same bow or crossbow. Needs a world/server restart.")
+        HUNTERS_MARK_EXCLUDES_MENDING = BUILDER.comment("Mark of the Hunter.",
+                        "If true, Mark of the Hunter and Mending can't be on the same bow or crossbow. Needs a world/server restart.")
                 .define("incompatible_with_mending", false);
         GLOWING_CRIT_BONUS = BUILDER.comment("Extra critical-hit chance for ANYONE hitting a glowing target (players, archers, guards, mobs).",
-                        "Stacks with Hunter's Mark and Vorpal. 0.04 = 4%.")
+                        "Stacks with Mark of the Hunter and Vorpal. 0.04 = 4%.")
                 .defineInRange("glowing_crit_bonus", 0.04, 0.0, 1.0);
+        BUILDER.pop();
+
+        BUILDER.push("double_jump");
+        DOUBLE_JUMP_DURABILITY = BUILDER.comment("Durability each extra jump costs the boots (Unbreaking still applies). 0 = no wear.")
+                .defineInRange("durability_cost", 1, 0, 20);
+        DOUBLE_JUMP_COOLDOWN = BUILDER.comment("Cooldown in ticks (20 = 1 second) that starts when you land after double jumping;",
+                        "until it is over, jumps are normal jumps only. 0 = none. Set the same value on the server and every client.")
+                .defineInRange("cooldown_ticks", 0, 0, 200);
         BUILDER.pop();
 
         BUILDER.comment("MineColonies compatibility (ignored without MineColonies).").push("minecolonies");
