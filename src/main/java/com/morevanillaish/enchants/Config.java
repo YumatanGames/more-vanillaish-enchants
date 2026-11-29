@@ -27,6 +27,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue ENABLE_DOUBLE_JUMP;
     public static final ModConfigSpec.BooleanValue ENABLE_VORPAL;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> VORPAL_HEADS;
+    public static final ModConfigSpec.BooleanValue VORPAL_MOB_HEADS;
 
     public static final ModConfigSpec.ConfigValue<List<? extends String>> PROSPECTOR_BLOCKS;
     public static final ModConfigSpec.IntValue PROSPECTOR_MAX_VEIN;
@@ -59,6 +60,8 @@ public final class Config {
                         "minecraft:ender_dragon=minecraft:dragon_head"),
                         () -> "minecraft:zombie=minecraft:zombie_head",
                         o -> o instanceof String s && s.indexOf('=') > 0);
+        VORPAL_MOB_HEADS = BUILDER.comment("Mobs not in the list above drop this mod's Mob Head, drawn from the mob's own model (works for modded mobs too).")
+                .define("mob_heads_for_all_mobs", true);
         BUILDER.pop();
 
         BUILDER.push("prospector");

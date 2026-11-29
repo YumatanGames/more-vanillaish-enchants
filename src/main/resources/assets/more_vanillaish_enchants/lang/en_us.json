@@ -8,5 +8,8 @@
   "enchantment.more_vanillaish_enchants.horsemans_edge": "Horseman's Edge",
   "enchantment.more_vanillaish_enchants.horsemans_edge.desc": "Deals extra damage while you are riding.",
   "enchantment.more_vanillaish_enchants.double_jump": "Double Jump",
-  "enchantment.more_vanillaish_enchants.double_jump.desc": "Jump again in mid-air. Level II jumps higher and further. Level III adds a small third jump that halves fall damage when timed right. Does not work in very heavy armor."
+  "enchantment.more_vanillaish_enchants.double_jump.desc": "Jump again in mid-air. Level II jumps higher and further. Level III adds a small third jump that halves fall damage when timed right. Does not work in very heavy armor.",
+  "block.more_vanillaish_enchants.mob_head": "Mob Head",
+  "block.more_vanillaish_enchants.mob_head.named": "%s Head",
+  "itemGroup.more_vanillaish_enchants.mob_heads": "Mob Heads"
 }

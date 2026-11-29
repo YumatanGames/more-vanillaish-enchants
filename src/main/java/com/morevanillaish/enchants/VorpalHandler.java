@@ -5,6 +5,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
 
+import com.morevanillaish.enchants.heads.MobHeadData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -129,6 +130,16 @@ public final class VorpalHandler {
             return head;
         }
         String entityId = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
+        ItemStack listed = listedHead(entityId);
+        if (!listed.isEmpty()) {
+            return listed;
+        }
+        // Every other mob, vanilla or modded: a mob head drawn from the mob itself (keeps its variant).
+        return Config.VORPAL_MOB_HEADS.get() ? MobHeadData.fromEntity(victim) : ItemStack.EMPTY;
+    }
+
+    /** A head item from the config list (vanilla heads by default), or empty. */
+    private static ItemStack listedHead(String entityId) {
         for (String entry : Config.VORPAL_HEADS.get()) {
             int eq = entry.indexOf('=');
             if (eq <= 0 || !entry.substring(0, eq).trim().equals(entityId)) {

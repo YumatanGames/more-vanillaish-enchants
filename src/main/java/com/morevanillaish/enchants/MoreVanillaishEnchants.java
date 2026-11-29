@@ -40,6 +40,7 @@ public final class MoreVanillaishEnchants {
     public MoreVanillaishEnchants(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         CONDITIONS.register(modBus);
+        com.morevanillaish.enchants.heads.MobHeads.register(modBus);
         LOOT_MODIFIERS.register(modBus);
         modBus.addListener(DoubleJump::registerPayloads);
         modBus.addListener(MoreVanillaishEnchants::addPacks);
