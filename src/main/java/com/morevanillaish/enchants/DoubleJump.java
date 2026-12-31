@@ -9,8 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * Double Jump, shared and server side. Player movement is decided by the client (see DoubleJumpClient), which
@@ -42,10 +41,6 @@ public final class DoubleJump {
         }
     }
 
-    public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(Payload.TYPE, Payload.STREAM_CODEC, DoubleJump::handleOnServer);
-    }
-
     /** How many jumps the boots allow in total (ground jump included): 1 = none extra, 2 or 3. */
     public static int allowedJumps(int enchantLevel) {
         if (enchantLevel <= 0) {
@@ -54,29 +49,32 @@ public final class DoubleJump {
         return enchantLevel >= 3 ? 3 : 2;
     }
 
-    private static void handleOnServer(Payload payload, IPayloadContext context) {
-        context.enqueueWork(() -> {
-            if (!(context.player() instanceof ServerPlayer player)) {
-                return;
-            }
-            int enchantLevel = ModEnchantments.level(player.level(), ModEnchantments.DOUBLE_JUMP,
-                    player.getItemBySlot(EquipmentSlot.FEET));
-            int jump = payload.jumpNumber();
-            if (jump < 2 || jump > allowedJumps(enchantLevel) || ModEnchantments.wearsTooHeavyArmor(player)) {
-                return;
-            }
-            if (jump == 3) {
-                player.fallDistance *= 0.5F;
-            }
-            player.causeFoodExhaustion(jump == 3 ? 0.05F : 0.1F);
-            int wear = Config.DOUBLE_JUMP_DURABILITY.get();
-            if (wear > 0 && !player.getAbilities().instabuild) {
-                player.getItemBySlot(EquipmentSlot.FEET).hurtAndBreak(wear, player, EquipmentSlot.FEET); // Unbreaking applies
-            }
-            player.serverLevel().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(),
-                    jump == 3 ? 3 : 6, 0.25, 0.0, 0.25, 0.02);
-            player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),
-                    SoundEvents.WOOL_STEP, SoundSource.PLAYERS, 0.6F, jump == 3 ? 1.6F : 1.2F);
-        });
+    public static void handleOnServer(Payload payload, Player sender) {
+        if (!(sender instanceof ServerPlayer player)) {
+            return;
+        }
+        int enchantLevel = ModEnchantments.level(player.level(), ModEnchantments.DOUBLE_JUMP,
+                player.getItemBySlot(EquipmentSlot.FEET));
+        int jump = payload.jumpNumber();
+        if (jump < 2 || jump > allowedJumps(enchantLevel) || ModEnchantments.wearsTooHeavyArmor(player)) {
+            return;
+        }
+        if (jump == 3) {
+            player.fallDistance *= 0.5F;
+        }
+        player.causeFoodExhaustion(jump == 3 ? 0.05F : 0.1F);
+        int wear = Config.DOUBLE_JUMP_DURABILITY.get();
+        if (wear > 0 && !player.getAbilities().instabuild) {
+            player.getItemBySlot(EquipmentSlot.FEET).hurtAndBreak(wear, player, EquipmentSlot.FEET); // Unbreaking applies
+        }
+        //? if <1.21.11 {
+        net.minecraft.server.level.ServerLevel level = player.serverLevel();
+        //?} else {
+        /*net.minecraft.server.level.ServerLevel level = player.level();
+        *///?}
+        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(),
+                jump == 3 ? 3 : 6, 0.25, 0.0, 0.25, 0.02);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.WOOL_STEP, SoundSource.PLAYERS, 0.6F, jump == 3 ? 1.6F : 1.2F);
     }
 }

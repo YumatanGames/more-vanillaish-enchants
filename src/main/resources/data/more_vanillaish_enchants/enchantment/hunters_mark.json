@@ -1,5 +1,6 @@
 {
   "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "hunters_mark" } ],
+  "fabric:load_conditions": [ { "condition": "more_vanillaish_enchants:enabled", "enchantment": "hunters_mark" } ],
   "description": {
     "translate": "enchantment.more_vanillaish_enchants.hunters_mark"
   },

@@ -32,7 +32,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Waterloggable: placed in water it stays underwater, and a bucket can fill or empty it.
  */
 public class MobHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+    //? if <26.3 {
     public static final MapCodec<MobHeadBlock> CODEC = simpleCodec(MobHeadBlock::new);
+    //?}
     public static final IntegerProperty ROTATION = BlockStateProperties.ROTATION_16;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 8.0, 12.0);
@@ -47,6 +49,7 @@ public class MobHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
+//? if <1.21.11 {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
                                      BlockPos pos, BlockPos neighborPos) {
@@ -55,11 +58,24 @@ public class MobHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBl
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
+//?} else {
+/*    @Override
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction,
+                                     BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+    }
+*///?}
 
+    //? if <26.3 {
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
+    //?}
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -68,7 +84,11 @@ public class MobHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBl
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
+        //? if <1.21.11 {
         return RenderShape.ENTITYBLOCK_ANIMATED; // drawn by MobHeadBlockRenderer
+        //?} else {
+        /*return RenderShape.INVISIBLE; // drawn by MobHeadBlockRenderer
+        *///?}
     }
 
     @Override
@@ -105,10 +125,18 @@ public class MobHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBl
     }
 
     @Override
+    //? if <1.21.11 {
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    //?} else {
+    /*protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    *///?}
         if (level.getBlockEntity(pos) instanceof MobHeadBlockEntity head && !head.mob().isEmpty()) {
             return MobHeadData.create(head.mob());
         }
+        //? if <1.21.11 {
         return super.getCloneItemStack(level, pos, state);
+        //?} else {
+        /*return super.getCloneItemStack(level, pos, state, includeData);
+        *///?}
     }
 }

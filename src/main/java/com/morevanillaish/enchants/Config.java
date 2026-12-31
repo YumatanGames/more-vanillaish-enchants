@@ -11,7 +11,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+//? if neoforge
 import net.neoforged.neoforge.common.ModConfigSpec;
+//? if fabric
+//import com.morevanillaish.enchants.fabric.FabricConfig;
 
 /**
  * config/more_vanillaish_enchants-common.toml
@@ -19,6 +22,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * restart of the world/server. The Prospector block list and the Enchanter chances apply right away.
  */
 public final class Config {
+    //? if neoforge {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.BooleanValue ENABLE_PROSPECTOR;
@@ -105,6 +109,24 @@ public final class Config {
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();
+    //?} else {
+    /*public static final FabricConfig.Value<Boolean> ENABLE_PROSPECTOR = FabricConfig.value("enchantments", "prospector", true);
+    public static final FabricConfig.Value<Boolean> ENABLE_HUNTERS_MARK = FabricConfig.value("enchantments", "hunters_mark", true);
+    public static final FabricConfig.Value<Boolean> ENABLE_HORSEMANS_EDGE = FabricConfig.value("enchantments", "horsemans_edge", true);
+    public static final FabricConfig.Value<Boolean> ENABLE_DOUBLE_JUMP = FabricConfig.value("enchantments", "double_jump", true);
+    public static final FabricConfig.Value<Boolean> ENABLE_VORPAL = FabricConfig.value("enchantments", "vorpal", true);
+    public static final FabricConfig.Value<List<String>> VORPAL_HEADS = FabricConfig.value("vorpal", "heads", List.of(
+            "minecraft:zombie=minecraft:zombie_head", "minecraft:skeleton=minecraft:skeleton_skull",
+            "minecraft:wither_skeleton=minecraft:wither_skeleton_skull", "minecraft:creeper=minecraft:creeper_head",
+            "minecraft:piglin=minecraft:piglin_head", "minecraft:ender_dragon=minecraft:dragon_head"));
+    public static final FabricConfig.Value<Boolean> VORPAL_MOB_HEADS = FabricConfig.value("vorpal", "mob_heads_for_all_mobs", true);
+    public static final FabricConfig.Value<List<String>> PROSPECTOR_BLOCKS = FabricConfig.value("prospector", "blocks", List.of("#c:ores", "#forge:ores"));
+    public static final FabricConfig.Value<Integer> PROSPECTOR_MAX_VEIN = FabricConfig.value("prospector", "max_vein_size", 64);
+    public static final FabricConfig.Value<Boolean> HUNTERS_MARK_EXCLUDES_MENDING = FabricConfig.value("hunters_mark", "incompatible_with_mending", false);
+    public static final FabricConfig.Value<Double> GLOWING_CRIT_BONUS = FabricConfig.value("hunters_mark", "glowing_crit_bonus", 0.04);
+    public static final FabricConfig.Value<Integer> DOUBLE_JUMP_DURABILITY = FabricConfig.value("double_jump", "durability_cost", 1);
+    public static final FabricConfig.Value<Integer> DOUBLE_JUMP_COOLDOWN = FabricConfig.value("double_jump", "cooldown_ticks", 0);
+    *///?}
 
     private Config() {
     }
@@ -120,6 +142,7 @@ public final class Config {
         };
     }
 
+    //? if neoforge {
     public static double enchanterChance(int buildingLevel) {
         List<? extends Double> chances = ENCHANTER_EXTRA_BOOK_CHANCE.get();
         if (buildingLevel < 1 || buildingLevel > chances.size()) {
@@ -127,6 +150,7 @@ public final class Config {
         }
         return chances.get(buildingLevel - 1);
     }
+    //?}
 
     // ---- Prospector block list, parsed once and re-parsed when the config changes ----
 

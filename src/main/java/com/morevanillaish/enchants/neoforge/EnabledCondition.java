@@ -1,4 +1,7 @@
-package com.morevanillaish.enchants;
+package com.morevanillaish.enchants.neoforge;
+
+import com.morevanillaish.enchants.Config;
+import com.morevanillaish.enchants.MoreVanillaishEnchants;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

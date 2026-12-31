@@ -1,0 +1,23 @@
+license = "LGPL-3.0-only"
+issueTrackerURL = "https://github.com/YumatanGames/more-vanillaish-enchants/issues"
+
+modLoader = "javafml"
+loaderVersion = "[1,)"
+
+[[mods]]
+modId = "${id}"
+displayName = "${name}"
+version = "${version}"
+displayURL = "https://yumatangames.github.io/more-vanillaish-enchants/"
+authors = "YumatanGames"
+description = "New enchantments that feel like they belong in vanilla: Prospector, Mark of the Hunter, Vorpal, Horseman's Edge and Double Jump."
+
+[[mixins]]
+config = "more_vanillaish_enchants.mixins.json"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "BOTH"

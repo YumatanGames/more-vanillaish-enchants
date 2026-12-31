@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "New enchantments that feel like they belong in vanilla: Prospector, Mark of the Hunter, Vorpal, Horseman's Edge and Double Jump.",
+  "authors": ["YumatanGames"],
+  "contact": {
+    "homepage": "https://yumatangames.github.io/more-vanillaish-enchants/",
+    "issues": "https://github.com/YumatanGames/more-vanillaish-enchants/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.morevanillaish.enchants.fabric.FabricMod"],
+    "client": ["com.morevanillaish.enchants.fabric.FabricClient"]
+  },
+  "mixins": ["more_vanillaish_enchants.mixins.json", "more_vanillaish_enchants.fabric.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  }
+}

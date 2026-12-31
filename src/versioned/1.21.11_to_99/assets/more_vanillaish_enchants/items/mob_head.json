@@ -1,0 +1,8 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [ { "when": [ "gui", "ground", "fixed" ], "model": { "type": "minecraft:special", "base": "more_vanillaish_enchants:item/mob_head", "model": { "type": "more_vanillaish_enchants:mob_head", "small": true } } } ],
+    "fallback": { "type": "minecraft:special", "base": "more_vanillaish_enchants:item/mob_head", "model": { "type": "more_vanillaish_enchants:mob_head", "small": false } }
+  }
+}

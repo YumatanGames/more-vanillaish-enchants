@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 
 import net.minecraft.core.BlockPos;
@@ -19,10 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * Prospector: mining an ore also mines the connected ores OF THE SAME KIND (touching on a side, edge or corner;
@@ -32,26 +29,24 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * The pickaxe pays durability per extra ore: I = 2x, II = 1x, III = 0.5x, IV/V = 0.25x; V doubles the experience.
  * All drops and experience appear in the middle of the block you broke, without scattering.
  */
-@EventBusSubscriber(modid = MoreVanillaishEnchants.MOD_ID)
 public final class ProspectorHandler {
     /** Set while we break the extra ores, so our own break events don't start another vein. */
     private static boolean mining;
+    /** Durability the pickaxe must keep besides the vein. Fabric runs after the first ore is broken, NeoForge before. */
+    //? if neoforge {
+    private static final int RESERVE = 2;
+    //?} else {
+    /*private static final int RESERVE = 1;
+    *///?}
 
     private ProspectorHandler() {
     }
 
-    @SubscribeEvent
-    public static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (mining || event.isCanceled()) {
+    public static void onBreak(ServerLevel level, ServerPlayer player, BlockPos start, BlockState origin,
+                               BiPredicate<BlockPos, BlockState> mayBreak) {
+        if (mining || player.isShiftKeyDown() || player.isSpectator()) {
             return;
         }
-        if (!(event.getLevel() instanceof ServerLevel level) || !(event.getPlayer() instanceof ServerPlayer player)) {
-            return;
-        }
-        if (player.isShiftKeyDown() || player.isSpectator()) {
-            return;
-        }
-        BlockState origin = event.getState();
         if (!Config.isProspectorBlock(origin)) {
             return;
         }
@@ -71,7 +66,7 @@ public final class ProspectorHandler {
         boolean paysDurability = tool.isDamageableItem() && !player.getAbilities().instabuild;
         if (paysDurability) {
             // Keep 1 durability for the ore the player is breaking right now and 1 spare, so the pickaxe never breaks mid-vein.
-            int spare = tool.getMaxDamage() - tool.getDamageValue() - 2;
+            int spare = tool.getMaxDamage() - tool.getDamageValue() - RESERVE;
             maxOres = Math.min(maxOres, (int) Math.floor(spare / costPerOre));
         }
         if (maxOres <= 0) {
@@ -79,7 +74,6 @@ public final class ProspectorHandler {
         }
 
         Predicate<BlockState> sameOre = sameOreAs(origin);
-        BlockPos start = event.getPos();
         List<BlockPos> vein = findVein(level, start, maxOres, sameOre);
         if (vein.isEmpty()) {
             return;
@@ -95,8 +89,7 @@ public final class ProspectorHandler {
                 if (!sameOre.test(state) || !player.hasCorrectToolForDrops(state)) {
                     continue;
                 }
-                // Let claim/protection mods and other mods cancel each extra ore like a normal break.
-                if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, state, player)).isCanceled()) {
+                if (!mayBreak.test(pos, state)) {
                     continue;
                 }
                 BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -105,8 +98,12 @@ public final class ProspectorHandler {
                     item.setDefaultPickUpDelay();
                     level.addFreshEntity(item);
                 }
+                //? if neoforge {
                 experience += state.getExpDrop(level, pos, blockEntity, player, tool);
                 state.spawnAfterBreak(level, pos, tool, false);
+                //?} else {
+                /*experience += com.morevanillaish.enchants.fabric.ExperienceCapture.capture(() -> state.spawnAfterBreak(level, pos, tool, true));
+                *///?}
                 level.levelEvent(2001, pos, Block.getId(state)); // break particles and sound
                 level.removeBlock(pos, false);
                 mined++;

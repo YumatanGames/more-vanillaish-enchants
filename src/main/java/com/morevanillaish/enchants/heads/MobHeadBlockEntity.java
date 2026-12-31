@@ -25,6 +25,7 @@ public class MobHeadBlockEntity extends BlockEntity {
         return mob;
     }
 
+//? if <1.21.11 {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -36,6 +37,19 @@ public class MobHeadBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         mob = tag.getCompound("mob");
     }
+//?} else {
+/*    @Override
+    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        output.store("mob", CompoundTag.CODEC, mob);
+    }
+
+    @Override
+    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        mob = input.read("mob", CompoundTag.CODEC).orElseGet(CompoundTag::new);
+    }
+*///?}
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
@@ -48,7 +62,11 @@ public class MobHeadBlockEntity extends BlockEntity {
     }
 
     @Override
+    //? if <1.21.11 {
     protected void applyImplicitComponents(DataComponentInput input) {
+    //?} else {
+    /*protected void applyImplicitComponents(net.minecraft.core.component.DataComponentGetter input) {
+    *///?}
         super.applyImplicitComponents(input);
         CustomData data = input.get(MobHeads.MOB.get());
         if (data != null) {
@@ -62,14 +80,23 @@ public class MobHeadBlockEntity extends BlockEntity {
         if (!mob.isEmpty()) {
             builder.set(MobHeads.MOB.get(), CustomData.of(mob));
             if (MobHeadData.fireImmune(mob)) {
+                //? if <1.21.11 {
                 builder.set(DataComponents.FIRE_RESISTANT, Unit.INSTANCE); // broken heads of fire mobs stay lava-proof
+                //?} else {
+                /*builder.set(DataComponents.DAMAGE_RESISTANT, MobHeadData.fireResistance()); // broken heads of fire mobs stay lava-proof
+                *///?}
             }
         }
     }
 
     @Override
     @SuppressWarnings("deprecation")
+    //? if <1.21.11 {
     public void removeComponentsFromTag(CompoundTag tag) {
         tag.remove("mob");
+    //?} else {
+    /*public void removeComponentsFromTag(net.minecraft.world.level.storage.ValueOutput output) {
+        output.discard("mob");
+    *///?}
     }
 }

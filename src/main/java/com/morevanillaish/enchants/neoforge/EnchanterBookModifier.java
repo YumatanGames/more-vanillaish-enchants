@@ -1,4 +1,7 @@
-package com.morevanillaish.enchants;
+package com.morevanillaish.enchants.neoforge;
+
+import com.morevanillaish.enchants.Config;
+import com.morevanillaish.enchants.MoreVanillaishEnchants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +24,9 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
  * MineColonies' Enchanter makes books from fixed loot tables (minecolonies:recipes/enchanter1..5) that only contain
@@ -35,6 +41,13 @@ public class EnchanterBookModifier extends LootModifier {
     public static final MapCodec<EnchanterBookModifier> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance)
             .and(Codec.intRange(1, 5).fieldOf("building_level").forGetter(m -> m.buildingLevel))
             .apply(instance, EnchanterBookModifier::new));
+
+    public static void register(IEventBus modBus) {
+        DeferredRegister<MapCodec<? extends IGlobalLootModifier>> modifiers = DeferredRegister.create(
+                NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MoreVanillaishEnchants.MOD_ID);
+        modifiers.register("enchanter_extra_books", () -> CODEC);
+        modifiers.register(modBus);
+    }
 
     private final int buildingLevel;
 

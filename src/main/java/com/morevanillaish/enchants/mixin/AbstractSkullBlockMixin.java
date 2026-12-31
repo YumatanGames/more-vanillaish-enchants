@@ -52,6 +52,7 @@ public abstract class AbstractSkullBlockMixin extends BaseEntityBlock implements
                 : super.getFluidState(state);
     }
 
+//? if <1.21.11 {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
                                      BlockPos pos, BlockPos neighborPos) {
@@ -60,4 +61,15 @@ public abstract class AbstractSkullBlockMixin extends BaseEntityBlock implements
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
+//?} else {
+/*    @Override
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction,
+                                     BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+        if (state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED)) {
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+    }
+*///?}
 }

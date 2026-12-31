@@ -1,5 +1,6 @@
 {
   "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "double_jump" } ],
+  "fabric:load_conditions": [ { "condition": "more_vanillaish_enchants:enabled", "enchantment": "double_jump" } ],
   "description": {
     "translate": "enchantment.more_vanillaish_enchants.double_jump"
   },
@@ -23,7 +24,7 @@
     "minecraft:attributes": [
       {
         "id": "more_vanillaish_enchants:enchantment.double_jump.jump_strength",
-        "attribute": "minecraft:generic.jump_strength",
+        "attribute": "minecraft:jump_strength",
         "amount": {
           "type": "minecraft:lookup",
           "values": [0.0, 0.08, 0.08],
@@ -33,7 +34,7 @@
       },
       {
         "id": "more_vanillaish_enchants:enchantment.double_jump.safe_fall",
-        "attribute": "minecraft:generic.safe_fall_distance",
+        "attribute": "minecraft:safe_fall_distance",
         "amount": {
           "type": "minecraft:lookup",
           "values": [0.0, 1.0, 1.0],

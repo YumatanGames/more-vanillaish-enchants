@@ -1,6 +1,6 @@
 # More Vanilla(ish) Enchants
 
-New enchantments for **Minecraft 1.21.1 (NeoForge)** that feel like they could have been in vanilla. They are useful, fun and balanced, with no new items, no UI and no magic systems.
+New enchantments for Minecraft, on **Fabric and NeoForge**, that feel like they could have been in vanilla. They are useful, fun and balanced, with no new items, no UI and no magic systems.
 
 | Enchantment | Levels | Goes on | Where to find it |
 |---|---|---|---|
@@ -9,6 +9,8 @@ New enchantments for **Minecraft 1.21.1 (NeoForge)** that feel like they could h
 | **Vorpal** | I–III | Swords, axes | Enchanting table, books, villagers (rare) |
 | **Horseman's Edge** | I–III | Melee weapons | Enchanting table, books, villagers |
 | **Double Jump** | I–III | Boots | Enchanting table, books, villagers (rare) |
+
+Supported versions: **1.21.1, 1.21.11, 26.3, 26.4 and 26.4.1** (NeoForge 26.4 is itself still in beta).
 
 ## The enchantments
 
@@ -75,7 +77,7 @@ Vanilla only has heads for six mobs. This mod adds a **Mob Head** for every othe
 Vanilla heads (skeleton, wither skeleton, zombie, creeper, piglin, dragon and player heads, on floors and walls) can be waterlogged too: placed underwater they stay underwater, and buckets fill and empty them. Removing the mod later is safe; waterlogged heads just become normal heads.
 
 ## Configuration
-`config/more_vanillaish_enchants-common.toml`:
+NeoForge: `config/more_vanillaish_enchants-common.toml`. Fabric: `config/more_vanillaish_enchants.json`, with the same section and option names; restart after changing it.
 
 | Option | Default | What it does |
 |---|---|---|
@@ -90,7 +92,7 @@ Vanilla heads (skeleton, wither skeleton, zombie, creeper, piglin, dragon and pl
 | `[hunters_mark] glowing_crit_bonus` | `0.04` | Extra crit chance for anyone hitting a glowing target. |
 | `[minecolonies] enchanter_extra_book_chance` | `[0.0, 0.05, 0.1, 0.15, 0.2]` | See below. |
 
-## MineColonies
+## MineColonies (NeoForge 1.21.1 only)
 The MineColonies Enchanter normally makes books from fixed lists of vanilla enchantments only. With this mod, each book has a chance to become something else instead (set per Enchanter level in the config):
 - any **treasure** enchantment (Mending, Frost Walker, Soul Speed, Swift Sneak, modded ones…);
 - or one of this mod's enchantments.
@@ -98,10 +100,10 @@ The MineColonies Enchanter normally makes books from fixed lists of vanilla ench
 The book's level grows with the Enchanter's level, and curses are never chosen. Datapacks can change the pool through the enchantment tag `more_vanillaish_enchants:minecolonies_enchanter_extras`.
 
 ## Installation
-Put the jar in the `mods` folder of a **NeoForge 1.21.1** instance (NeoForge 21.1.267 or newer). Install it on **both the client and the server**; Double Jump needs both.
+Put the jar for your Minecraft version and loader in the `mods` folder. Fabric also needs [Fabric API](https://modrinth.com/mod/fabric-api). Install it on **both the client and the server**; Double Jump needs both.
 
 ## Building
-Use Java 21, then run `./gradlew build` (or `gradlew.bat build` on Windows). The jar ends up in `build/libs/`.
+Use Java 25, then run `./gradlew build` (or `gradlew.bat build` on Windows). This builds every version and loader ([Stonecutter](https://stonecutter.kikugie.dev/)); the jars end up in `versions/<version>-<loader>/build/libs/`. Shared code is in the main package, loader-specific code in its `neoforge` and `fabric` packages.
 
 ## License
 [LGPL-3.0](LICENSE) (the LGPL builds on the [GPL-3.0](COPYING)). You're welcome to use this mod in modpacks.

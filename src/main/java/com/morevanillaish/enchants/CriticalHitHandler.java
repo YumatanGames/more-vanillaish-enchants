@@ -4,16 +4,13 @@ import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 
 /**
  * Critical-hit chances. None of them add damage of their own: a critical hit is vanilla's x1.5 with vanilla's sound and
@@ -28,7 +25,6 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
  * Player melee goes through NeoForge's critical-hit event, so it is a real vanilla critical hit. Arrows and melee by
  * non-players have no such event, so the x1.5, the sparks and the sound are applied here.
  */
-@EventBusSubscriber(modid = MoreVanillaishEnchants.MOD_ID)
 public final class CriticalHitHandler {
     private static final float CRIT_MULTIPLIER = 1.5F;
 
@@ -65,14 +61,12 @@ public final class CriticalHitHandler {
     }
 
     /** Arrows (anyone's) and melee by non-players. */
-    @SubscribeEvent
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        LivingEntity target = event.getEntity();
+    public static float modifyDamage(LivingEntity target, DamageSource source, float amount) {
         if (!(target.level() instanceof ServerLevel level)) {
-            return;
+            return amount;
         }
-        Entity direct = event.getSource().getDirectEntity();
-        Entity attacker = event.getSource().getEntity();
+        Entity direct = source.getDirectEntity();
+        Entity attacker = source.getEntity();
         double chance;
         if (direct instanceof AbstractArrow arrow) {
             ItemStack weapon = arrow.getWeaponItem();
@@ -82,12 +76,11 @@ public final class CriticalHitHandler {
             int vorpalLevel = ModEnchantments.level(level, ModEnchantments.VORPAL, living.getMainHandItem());
             chance = vorpalCritChance(vorpalLevel) + glowBonus(target);
         } else {
-            return; // player melee is handled by onPlayerCriticalHit; everything else (fire, falls...) never crits
+            return amount; // player melee is handled by rollPlayerCrit; everything else (fire, falls...) never crits
         }
         if (chance <= 0.0 || target.getRandom().nextDouble() >= chance) {
-            return;
+            return amount;
         }
-        event.setAmount(event.getAmount() * CRIT_MULTIPLIER);
         if (!(direct instanceof AbstractArrow)) {
             VorpalHandler.markCriticalHit(target); // a critical melee blow can take the head (Vorpal)
         }
@@ -95,19 +88,13 @@ public final class CriticalHitHandler {
                 new ClientboundAnimatePacket(target, ClientboundAnimatePacket.CRITICAL_HIT));
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        return amount * CRIT_MULTIPLIER;
     }
 
-    /** Player melee: Vorpal + glowing bonus turn a normal hit into a vanilla critical hit. */
-    @SubscribeEvent
-    public static void onPlayerCriticalHit(CriticalHitEvent event) {
-        if (event.isCriticalHit()) {
-            return; // already a crit (jump attack)
-        }
-        int vorpalLevel = ModEnchantments.level(event.getEntity().level(), ModEnchantments.VORPAL,
-                event.getEntity().getMainHandItem());
-        double chance = vorpalCritChance(vorpalLevel) + glowBonus(event.getTarget());
-        if (chance > 0.0 && event.getEntity().getRandom().nextDouble() < chance) {
-            event.setCriticalHit(true);
-        }
+    /** Player melee that is not a crit yet: whether Vorpal + the glowing bonus turn it into one. */
+    public static boolean rollPlayerCrit(Player player, Entity target) {
+        int vorpalLevel = ModEnchantments.level(player.level(), ModEnchantments.VORPAL, player.getMainHandItem());
+        double chance = vorpalCritChance(vorpalLevel) + glowBonus(target);
+        return chance > 0.0 && player.getRandom().nextDouble() < chance;
     }
 }

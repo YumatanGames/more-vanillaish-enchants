@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -35,8 +35,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Waterloggable like the floor head.
  */
 public class MobWallHeadBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+    //? if <26.3 {
     public static final MapCodec<MobWallHeadBlock> CODEC = simpleCodec(MobWallHeadBlock::new);
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    //?}
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final Map<Direction, VoxelShape> SHAPES = Map.of(
             Direction.NORTH, Block.box(4.0, 4.0, 8.0, 12.0, 12.0, 16.0),
@@ -54,6 +56,7 @@ public class MobWallHeadBlock extends BaseEntityBlock implements SimpleWaterlogg
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
+//? if <1.21.11 {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level,
                                      BlockPos pos, BlockPos neighborPos) {
@@ -62,11 +65,24 @@ public class MobWallHeadBlock extends BaseEntityBlock implements SimpleWaterlogg
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
+//?} else {
+/*    @Override
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction,
+                                     BlockPos neighborPos, BlockState neighborState, net.minecraft.util.RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
+    }
+*///?}
 
+    //? if <26.3 {
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
     }
+    //?}
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -75,7 +91,11 @@ public class MobWallHeadBlock extends BaseEntityBlock implements SimpleWaterlogg
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
+        //? if <1.21.11 {
         return RenderShape.ENTITYBLOCK_ANIMATED; // drawn by the mob head block renderer
+        //?} else {
+        /*return RenderShape.INVISIBLE; // drawn by the mob head block renderer
+        *///?}
     }
 
     /** Like vanilla wall skulls: the first horizontal direction the player looks at that has a block behind it. */
@@ -122,7 +142,11 @@ public class MobWallHeadBlock extends BaseEntityBlock implements SimpleWaterlogg
     }
 
     @Override
+    //? if <1.21.11 {
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    //?} else {
+    /*protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    *///?}
         if (level.getBlockEntity(pos) instanceof MobHeadBlockEntity head && !head.mob().isEmpty()) {
             return MobHeadData.create(head.mob());
         }

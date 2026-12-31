@@ -1,5 +1,6 @@
 package com.morevanillaish.enchants;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -10,6 +11,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -18,11 +20,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 
 /**
  * Vorpal (swords and axes, I-III): a CRITICAL melee killing blow has a 2% / 8% / 20% chance to drop the victim's head
@@ -34,7 +31,6 @@ import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
  * </ul>
  * Which mob drops which head is the config list vorpal.heads ("entity_id=item_id"); a killed player drops their own head.
  */
-@EventBusSubscriber(modid = MoreVanillaishEnchants.MOD_ID)
 public final class VorpalHandler {
     /** Entities that just took a critical melee hit: entity UUID -> game time of the hit. */
     private static final Map<UUID, Long> CRITICAL_HITS = new HashMap<>();
@@ -54,14 +50,6 @@ public final class VorpalHandler {
         CRITICAL_HITS.put(target.getUUID(), now);
     }
 
-    /** Runs after every other mod, so it sees whether the hit really ended up critical (jump attacks included). */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void onCriticalHit(CriticalHitEvent event) {
-        if (event.isCriticalHit()) {
-            markCriticalHit(event.getTarget());
-        }
-    }
-
     private static boolean killedByCriticalHit(LivingEntity victim) {
         Long time = CRITICAL_HITS.remove(victim.getUUID());
         return time != null && victim.level().getGameTime() - time <= 1;
@@ -75,10 +63,7 @@ public final class VorpalHandler {
         };
     }
 
-    /** Runs late so heads added by vanilla loot tables and other mods are already in the list. */
-    @SubscribeEvent(priority = EventPriority.LOW)
-    public static void onDrops(LivingDropsEvent event) {
-        LivingEntity victim = event.getEntity();
+    public static void onDrops(LivingEntity victim, DamageSource source, Collection<ItemEntity> drops) {
         if (!(victim.level() instanceof ServerLevel level)) {
             return;
         }
@@ -90,7 +75,7 @@ public final class VorpalHandler {
 
         int vorpalLevel = 0;
         // Melee kills only: the killer hit directly, with the weapon in their main hand.
-        if (event.getSource().getEntity() instanceof LivingEntity killer && event.getSource().getDirectEntity() == killer) {
+        if (source.getEntity() instanceof LivingEntity killer && source.getDirectEntity() == killer) {
             vorpalLevel = ModEnchantments.level(level, ModEnchantments.VORPAL, killer.getMainHandItem());
         }
 
@@ -100,12 +85,12 @@ public final class VorpalHandler {
         if (vorpalLevel > 0 && critKill && victim.getRandom().nextDouble() < chance(vorpalLevel)) {
             ItemEntity item = new ItemEntity(level, victim.getX(), victim.getY() + 0.5, victim.getZ(), head);
             item.setDefaultPickUpDelay();
-            event.getDrops().add(item);
+            drops.add(item);
         }
 
         // Whatever dropped it: never more than one head.
         boolean kept = false;
-        for (Iterator<ItemEntity> it = event.getDrops().iterator(); it.hasNext(); ) {
+        for (Iterator<ItemEntity> it = drops.iterator(); it.hasNext(); ) {
             ItemEntity drop = it.next();
             if (!drop.getItem().is(headItem)) {
                 continue;
@@ -123,10 +108,18 @@ public final class VorpalHandler {
         }
     }
 
+    private static ResolvableProfile profileOf(Player player) {
+        //? if <1.21.11 {
+        return new ResolvableProfile(player.getGameProfile());
+        //?} else {
+        /*return ResolvableProfile.createResolved(player.getGameProfile());
+        *///?}
+    }
+
     private static ItemStack headFor(LivingEntity victim) {
         if (victim instanceof Player player) {
             ItemStack head = new ItemStack(Items.PLAYER_HEAD);
-            head.set(DataComponents.PROFILE, new ResolvableProfile(player.getGameProfile()));
+            head.set(DataComponents.PROFILE, profileOf(player));
             return head;
         }
         String entityId = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();

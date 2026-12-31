@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "horsemans_edge" } ],
+  "fabric:load_conditions": [ { "condition": "more_vanillaish_enchants:enabled", "enchantment": "horsemans_edge" } ],
+  "description": {
+    "translate": "enchantment.more_vanillaish_enchants.horsemans_edge"
+  },
+  "supported_items": "#more_vanillaish_enchants:enchantable/horsemans_edge",
+  "weight": 5,
+  "max_level": 3,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 35,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:damage": [
+      {
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "attacker",
+          "predicate": {
+            "vehicle": {}
+          }
+        },
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.5,
+            "per_level_above_first": 1.5
+          }
+        }
+      }
+    ]
+  }
+}

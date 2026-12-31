@@ -1,5 +1,6 @@
 {
   "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "prospector" } ],
+  "fabric:load_conditions": [ { "condition": "more_vanillaish_enchants:enabled", "enchantment": "prospector" } ],
   "description": {
     "translate": "enchantment.more_vanillaish_enchants.prospector"
   },

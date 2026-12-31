@@ -1,7 +1,6 @@
 package com.morevanillaish.enchants.heads.client;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -20,6 +19,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
 import com.morevanillaish.enchants.heads.MobHeadData;
+import com.morevanillaish.enchants.mixin.AgeableModelInvoker;
+import com.morevanillaish.enchants.mixin.LivingRendererAccessor;
+import com.morevanillaish.enchants.mixin.ModelPartAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.AgeableListModel;
 import net.minecraft.client.model.EntityModel;
@@ -30,6 +32,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.layers.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -98,12 +101,6 @@ public final class MobHeadRender {
     private static String lastReason = "";
     private static Level entitiesLevel;
 
-    private static Field cubesField;
-    private static Field childrenField;
-    private static Field layersField;
-    private static Method headPartsMethod;
-    private static Method bodyPartsMethod;
-
     private MobHeadRender() {
     }
 
@@ -154,7 +151,7 @@ public final class MobHeadRender {
             return cached;
         }
         try {
-            Entity entity = EntityType.create(data, level).orElse(null);
+            Entity entity = MobHeadData.standIn(data, level);
             if (entity != null) {
                 ENTITIES.put(key, entity);
             }
@@ -298,7 +295,15 @@ public final class MobHeadRender {
     }
 
     private static boolean skipLayer(RenderLayer<?, ?> layer) {
-        if (FAILED_LAYERS.contains(layer.getClass())) {
+        // Vanilla class names are scrambled on Fabric, so the vanilla layers are matched by type, modded ones by name.
+        if (FAILED_LAYERS.contains(layer.getClass()) || layer instanceof ItemInHandLayer || layer instanceof HumanoidArmorLayer
+                || layer instanceof ElytraLayer || layer instanceof StuckInBodyLayer || layer instanceof ParrotOnShoulderLayer
+                || layer instanceof CapeLayer || layer instanceof Deadmau5EarsLayer || layer instanceof SpinAttackEffectLayer
+                || layer instanceof CustomHeadLayer || layer instanceof MushroomCowMushroomLayer || layer instanceof IronGolemFlowerLayer
+                || layer instanceof SaddleLayer || layer instanceof HorseArmorLayer || layer instanceof LlamaDecorLayer
+                || layer instanceof CarriedBlockLayer || layer instanceof CrossedArmsItemLayer || layer instanceof FoxHeldItemLayer
+                || layer instanceof DolphinCarryingItemLayer || layer instanceof PandaHoldsItemLayer || layer instanceof WitchItemLayer
+                || layer instanceof WolfArmorLayer) {
             return true;
         }
         String name = layer.getClass().getSimpleName();
@@ -388,7 +393,7 @@ public final class MobHeadRender {
             List<ModelPart> tops = topParts(model);
             List<List<ModelPart>> chains = new ArrayList<>();
             if (model instanceof AgeableListModel<?>) {
-                for (ModelPart part : (Iterable<ModelPart>) headPartsMethod().invoke(model)) {
+                for (ModelPart part : ((AgeableModelInvoker) model).mve$headParts()) {
                     chains.add(List.of(part));
                 }
             }
@@ -425,10 +430,10 @@ public final class MobHeadRender {
         if (model instanceof HierarchicalModel<?> hierarchical) {
             tops.add(hierarchical.root());
         } else if (model instanceof AgeableListModel<?>) {
-            for (ModelPart part : (Iterable<ModelPart>) headPartsMethod().invoke(model)) {
+            for (ModelPart part : ((AgeableModelInvoker) model).mve$headParts()) {
                 tops.add(part);
             }
-            for (ModelPart part : (Iterable<ModelPart>) bodyPartsMethod().invoke(model)) {
+            for (ModelPart part : ((AgeableModelInvoker) model).mve$bodyParts()) {
                 tops.add(part);
             }
         } else {
@@ -581,56 +586,14 @@ public final class MobHeadRender {
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static List<RenderLayer> layers(LivingEntityRenderer renderer) {
-        try {
-            if (layersField == null) {
-                layersField = LivingEntityRenderer.class.getDeclaredField("layers");
-                layersField.setAccessible(true);
-            }
-            return List.copyOf((List<RenderLayer>) layersField.get(renderer));
-        } catch (ReflectiveOperationException | RuntimeException error) {
-            return List.of();
-        }
+        return List.copyOf((List) ((LivingRendererAccessor) renderer).mve$layers());
     }
 
-    private static Method headPartsMethod() throws NoSuchMethodException {
-        if (headPartsMethod == null) {
-            headPartsMethod = AgeableListModel.class.getDeclaredMethod("headParts");
-            headPartsMethod.setAccessible(true);
-        }
-        return headPartsMethod;
-    }
-
-    private static Method bodyPartsMethod() throws NoSuchMethodException {
-        if (bodyPartsMethod == null) {
-            bodyPartsMethod = AgeableListModel.class.getDeclaredMethod("bodyParts");
-            bodyPartsMethod.setAccessible(true);
-        }
-        return bodyPartsMethod;
-    }
-
-    @SuppressWarnings("unchecked")
     private static List<ModelPart.Cube> cubes(ModelPart part) {
-        try {
-            if (cubesField == null) {
-                cubesField = ModelPart.class.getDeclaredField("cubes");
-                cubesField.setAccessible(true);
-            }
-            return (List<ModelPart.Cube>) cubesField.get(part);
-        } catch (ReflectiveOperationException error) {
-            return List.of();
-        }
+        return ((ModelPartAccessor) (Object) part).mve$cubes();
     }
 
-    @SuppressWarnings("unchecked")
     private static Map<String, ModelPart> children(ModelPart part) {
-        try {
-            if (childrenField == null) {
-                childrenField = ModelPart.class.getDeclaredField("children");
-                childrenField.setAccessible(true);
-            }
-            return (Map<String, ModelPart>) childrenField.get(part);
-        } catch (ReflectiveOperationException error) {
-            return Map.of();
-        }
+        return ((ModelPartAccessor) (Object) part).mve$children();
     }
 }

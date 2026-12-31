@@ -2,11 +2,16 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.morevanillaish.enchants.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "${java}",
   "mixins": [
     "AbstractSkullBlockMixin",
+    "LivingSoundInvoker",
+    "MobSoundInvoker",
     "SkullBlockMixin",
     "WallSkullBlockMixin"
+  ],
+  "client": [
+    ${clientMixins}
   ],
   "injectors": {
     "defaultRequire": 1

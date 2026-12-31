@@ -1,1 +1,1 @@
-{ "pack": { "description": "More Vanilla(ish) Enchants: Hunter's Mark is incompatible with Mending", "pack_format": 48 } }
+{ "pack": { "description": "More Vanilla(ish) Enchants: Hunter's Mark is incompatible with Mending", ${format} } }

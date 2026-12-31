@@ -3,6 +3,7 @@ package com.morevanillaish.enchants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,8 +42,8 @@ public final class ModEnchantments {
 
     /** True if any worn armor piece is tagged as too heavy for double jumping. */
     public static boolean wearsTooHeavyArmor(LivingEntity entity) {
-        for (ItemStack armor : entity.getArmorSlots()) {
-            if (armor.is(PREVENTS_DOUBLE_JUMP)) {
+        for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            if (entity.getItemBySlot(slot).is(PREVENTS_DOUBLE_JUMP)) {
                 return true;
             }
         }

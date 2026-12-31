@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.morevanillaish.enchants.fabric.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [
+    "BlockExperienceMixin",
+    "LivingDamageMixin",
+    "NoteBlockMixin",
+    "PlayerCritMixin",
+    "ServerLevelDropsMixin"
+  ],
+  "client": [
+    ${fabricClientMixins}
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,5 +1,6 @@
 {
   "neoforge:conditions": [ { "type": "more_vanillaish_enchants:enabled", "enchantment": "horsemans_edge" } ],
+  "fabric:load_conditions": [ { "condition": "more_vanillaish_enchants:enabled", "enchantment": "horsemans_edge" } ],
   "description": {
     "translate": "enchantment.more_vanillaish_enchants.horsemans_edge"
   },
@@ -22,10 +23,10 @@
     "minecraft:damage": [
       {
         "requirements": {
-          "condition": "minecraft:entity_properties",
+          "type": "minecraft:entity_properties",
           "entity": "attacker",
           "predicate": {
-            "vehicle": {}
+            "minecraft:vehicle": {}
           }
         },
         "effect": {
